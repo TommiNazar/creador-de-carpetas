@@ -1,0 +1,24 @@
+import os
+
+print("=== CREADOR DE CARPETAS ===")
+
+nombre = input("Nombre base de las carpetas: ")
+cantidad = int(input("Cantidad de carpetas a crear: "))
+subcarpeta = input("Nombre de la subcarpeta interna: ")
+usar_ceros = input("¿Numeración con ceros? (s/n): ").lower() == "s"
+
+# Definir formato de numeración
+if usar_ceros:
+    ancho = len(str(cantidad))  # ej: 001, 002, etc.
+else:
+    ancho = 0
+
+for i in range(1, cantidad + 1):
+    numero = str(i).zfill(ancho) if ancho > 0 else str(i)
+    carpeta = f"{numero} - {nombre}"
+    
+    ruta_subcarpeta = os.path.join(carpeta, subcarpeta)
+    
+    os.makedirs(ruta_subcarpeta, exist_ok=True)
+
+print("✅ Carpetas creadas correctamente")
